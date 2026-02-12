@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuel Re | Strategy, Tech, Culture & Leadership Catalyst</title>
+    
+    <meta property="og:title" content="Manuel Re | Strategy, Tech, Culture & Leadership Catalyst">
+    <meta property="og:description" content="Certified Professional Coach and Strategic Programme Manager specialising in Executive, Career, and Performance coaching.">
+    <meta property="og:image" content="https://manuelre.com/manuel.png"> 
+    <meta property="og:url" content="https://manuelre.com">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" href="./manuel.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Font pairing: high-legibility + trust -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- COOKIE CONSENT + GA GATING (added) -->
+    <script>
+      // Simple consent store (localStorage) with 180-day expiry
+      (function(){
+        const CONSENT_KEY = "mr_cookie_consent_v1"; // { status: "accepted"|"rejected", ts: number }
+        const MAX_AGE_DAYS = 180;
+
+        function now(){ return Date.now(); }
+        function daysToMs(d){ return d * 24 * 60 * 60 * 1000; }
+
+        function getConsent(){
+          try{
+            const raw = localStorage.getItem(CONSENT_KEY);
+            if(!raw) return null;
+            const obj = JSON.parse(raw);
+            if(!obj || !obj.status || !obj.ts) return null;
+            if(now() - obj.ts > daysToMs(MAX_AGE_DAYS)){
+              localStorage.removeItem(CONSENT_KEY);
+              return null;
+            }
+            return obj;
+          }catch(e){
+            return null;
+          }
+        }
+
+        function setConsent(status){
+          try{
+            localStorage.setItem(CONSENT_KEY, JSON.stringify({ status, ts: now() }));
+          }catch(e){}
+        }
+
+        // Expose minimal API
+        window.__mrConsent = {
+          get: getConsent,
+          set: setConsent
+        };
+
+        // Default GA consent denied until accepted
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        window.gtag = window.gtag || gtag;
+
+        // Consent Mode defaults
+        gtag('consent', 'default', {
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied',
+          'analytics_storage': 'denied'
+        });
+
+        // If already accepted, immediately grant analytics and load GA
+        const existing = getConsent();
+        if(existing && existing.status === "accepted"){
+          gtag('consent', 'update', { 'analytics_storage': 'granted' });
+          window.__mrLoadGA && window.__mrLoadGA();
+        }
+      })();
+    </script>
+
+    <script>
+      // GA loader (added) - only runs after consent is accepted
+      (function(){
+        let loaded = false;
+        window.__mrLoadGA = function(){
+          if(loaded) return;
+          loaded = true;
+
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=G-Q08LKZ1T4Q";
+          document.head.appendChild(s);
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          window.gtag = window.gtag || gtag;
+
+          gtag('js', new Date());
+          gtag('config', 'G-Q08LKZ1T4Q', {
+            anonymize_ip: true
+          });
+        };
+      })();
+    </script>
+    <!-- END COOKIE CONSENT + GA GATING (added) -->
+
+    <style>
+        :root{
+            /* Minimal, security/trust palette */
+            --bg: #0a0f17;
+            --surface: rgba(255,255,255,0.045);
+            --surface-2: rgba(255,255,255,0.07);
+            --surface-solid: #0f1724;
+
+            --text-primary: rgba(255,255,255,0.92);
+            --text-secondary: rgba(255,255,255,0.70);
+            --text-tertiary: rgba(255,255,255,0.52);
+
+            --border: rgba(255,255,255,0.10);
+            --border-2: rgba(255,255,255,0.16);
+
+            /* Single accent (calm “secure” blue) */
+            --accent: #7cc4ff;
+
+            /* Soft depth (less “glowy”, more professional) */
+            --shadow: 0 18px 50px rgba(0,0,0,0.40);
+            --shadow-soft: 0 10px 26px rgba(0,0,0,0.26);
+
+            --radius: 16px;
+            --radius-sm: 12px;
+
+            /* Font system */
+            --font-body: "IBM Plex Sans", -apple-system, system-ui, sans-serif;
+            --font-display: "IBM Plex Serif", ui-serif, Georgia, serif;
+
+            /* Layout */
+            --container: 1120px;
+            --pad-x: 32px;
+
+            /* Motion */
+            --ease: cubic-bezier(.2,.8,.2,1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { color-scheme: dark; }
+
+        body{
+            font-family: var(--font-body);
+            background: linear-gradient(180deg, #070b12 0%, var(--bg) 35%, #070b12 120%);
+            color: var(--text-primary);
+            line-height: 1.65;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container{
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 var(--pad-x);
+        }
+
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+        ::selection { background: rgba(124,196,255,0.22); }
+
+        :focus { outline: none; }
+        :focus-visible{
+            outline: 2px solid rgba(124,196,255,0.85);
+            outline-offset: 3px;
+            border-radius: 10px;
+        }
+
+        /* --- HEADER & NAV --- */
+        header{
+            background: rgba(8, 12, 18, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 12px 0;
+        }
+
+        nav{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.88);
+        }
+
+        .profile-pic{
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.14);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.30);
+        }
+
+        .nav-links{
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li { list-style: none; }
+
+        .nav-links a{
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.80rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            padding: 10px 12px;
+            border-radius: 999px;
+            transition: transform .18s var(--ease), background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover{
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.10);
+            transform: translateY(-1px);
+        }
+
+        .nav-links .hire-link{
+            color: #071018 !important;
+            background: var(--accent);
+            font-weight: 900;
+            box-shadow: 0 10px 24px rgba(124,196,255,0.16);
+            border-color: transparent !important;
+        }
+
+        .nav-links .hire-link:hover{
+            transform: translateY(-2px);
+            background: rgba(124,196,255,0.92);
+        }
+
+        .nav-links a[aria-label="LinkedIn"]{
+            padding: 10px 12px;
+            border: 1px solid rgba(255,255,255,0.10);
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* --- SECTION GENERIC --- */
+        .section{
+            padding: 86px 0;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: all 0.7s var(--ease);
+        }
+        .section.visible{ opacity: 1; transform: translateY(0); }
+
+        h2{
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+            color: var(--text-tertiary);
+        }
+
+        #blog, #skills, #education { position: relative; }
+        #blog::before, #skills::before, #education::before{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1120px, calc(100% - (var(--pad-x) * 2)));
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+        }
+
+        #stoic { position: relative; }
+        #stoic::before{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1120px, calc(100% - (var(--pad-x) * 2)));
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+        }
+
+        /* --- ABOUT / HERO --- */
+        #about { padding-top: 56px; }
+
+        /* Remove heavy glow accents: keep clean/minimal */
+        #about .container{ position: relative; }
+        #about .container::before,
+        #about .container::after{ content: none; }
+
+        .hero-title{
+            font-family: var(--font-display);
+            font-size: clamp(2.6rem, 7.4vw, 4.6rem);
+            font-weight: 700;
+            line-height: 1.03;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle-hero{
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            letter-spacing: 0.4px;
+            color: rgba(124,196,255,0.95);
+        }
+
+        .hero-content{
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 18px;
+            margin-bottom: 40px;
+            align-items: start;
+        }
+
+        .hero-highlight{
+            font-size: 1.34rem;
+            font-weight: 650;
+            line-height: 1.32;
+            padding: 24px 24px;
+            border-radius: var(--radius);
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.10);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .hero-highlight::before{ content: none; }
+
+        .hero-highlight strong{ color: rgba(255,255,255,0.96); }
+
+        .hero-bio{
+            font-size: 1.00rem;
+            color: var(--text-secondary);
+            padding: 24px;
+            border-radius: var(--radius);
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .hero-bio strong{ color: rgba(255,255,255,0.90); }
+
+        /* --- PHILOSOPHY --- */
+        .philosophy-grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            background: transparent;
+            border: 0;
+        }
+
+        .phil-item{
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+            transition: transform .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+            position: relative;
+        }
+
+        .phil-item::after{ content: none; }
+
+        .phil-item:hover{
+            transform: translateY(-3px);
+            border-color: rgba(124,196,255,0.25);
+            background: rgba(255,255,255,0.045);
+        }
+
+        .phil-icon{
+            font-size: 1.45rem;
+            margin-bottom: 10px;
+            filter: saturate(1.05);
+        }
+
+        .phil-item h3{
+            font-family: var(--font-display);
+            font-size: 1.03rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+
+        .phil-item p{
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- BLOG TILES --- */
+        .blog-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+        }
+
+        .blog-card{
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: var(--radius);
+            aspect-ratio: 1 / 1;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: transform .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease), background .22s var(--ease);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            position: relative;
+        }
+
+        .blog-card::before{ content: none; }
+
+        .blog-card:hover{
+            transform: translateY(-4px);
+            border-color: rgba(124,196,255,0.22);
+            background: rgba(255,255,255,0.045);
+            box-shadow: 0 18px 54px rgba(0,0,0,0.28);
+        }
+
+        .blog-date{
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            color: rgba(124,196,255,0.95);
+        }
+
+        .blog-title{
+            font-family: var(--font-display);
+            font-size: 1.36rem;
+            font-weight: 600;
+            line-height: 1.18;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .blog-summary{
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-actions{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .read-more{
+            font-weight: 900;
+            text-decoration: none;
+            font-size: 0.84rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.90);
+            padding: 10px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.10);
+            transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+        }
+
+        .read-more:hover{
+            transform: translateY(-1px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(124,196,255,0.22);
+        }
+
+        .share-btn{
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+            background: rgba(255,255,255,0.03);
+            color: rgba(255,255,255,0.86);
+        }
+
+        .share-btn:hover{
+            transform: translateY(-1px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(124,196,255,0.22);
+        }
+
+        .share-btn svg{ width: 16px; fill: currentColor; }
+
+        /* --- SKILLS & EDUCATION --- */
+        .skills-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 14px;
+        }
+
+        .skill-card{
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: var(--radius);
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+            transition: transform .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+        }
+
+        .skill-card:hover{
+            transform: translateY(-3px);
+            border-color: rgba(124,196,255,0.22);
+            background: rgba(255,255,255,0.045);
+        }
+
+        .skill-card h3{
+            font-family: var(--font-display);
+            font-size: 1.02rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: -0.1px;
+        }
+
+        .tags{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag{
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.10);
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            border-radius: 999px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.80);
+            letter-spacing: 0.2px;
+        }
+
+        .education-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .edu-item{
+            padding: 18px;
+            background: rgba(255,255,255,0.03);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.10);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+            transition: transform .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+        }
+
+        .edu-item:hover{
+            transform: translateY(-2px);
+            border-color: rgba(124,196,255,0.22);
+            background: rgba(255,255,255,0.045);
+        }
+
+        .edu-item h3{
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+            letter-spacing: -0.1px;
+        }
+
+        .edu-item p{
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- STOIC DAILY --- */
+        .stoic-card{
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: var(--radius);
+            padding: clamp(20px, 3vw, 28px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+        }
+
+        .stoic-date{
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            color: rgba(124,196,255,0.95);
+            margin: 0 0 10px;
+        }
+
+        .stoic-quote{
+            margin: 0 0 10px;
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 3vw, 1.95rem);
+            line-height: 1.25;
+            letter-spacing: -0.1px;
+            color: var(--text-primary);
+        }
+
+        .stoic-author{
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stoic-explanation{
+            margin: 14px 0 0;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            line-height: 1.75;
+        }
+
+        .stoic-controls{
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stoic-btn{
+            font-family: var(--font-body);
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            font-size: 0.74rem;
+            padding: 10px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.10);
+            background: rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.90);
+            cursor: pointer;
+            transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+        }
+
+        .stoic-btn:hover{
+            transform: translateY(-1px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(124,196,255,0.22);
+        }
+
+        .stoic-day-index{
+            margin-top: 14px;
+            display: inline-block;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 999px;
+            padding: 5px 11px;
+         }
+
+        footer{
+            padding: 66px 0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: linear-gradient(180deg, transparent, rgba(0,0,0,0.22));
+        }
+
+        /* --- MOBILE --- */
+        .hamburger{ display: none; cursor: pointer; user-select: none; }
+
+        .bar{
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: rgba(255,255,255,0.92);
+            margin: 6px 0;
+            border-radius: 999px;
+            transition: transform .22s var(--ease), opacity .22s var(--ease);
+        }
+
+        .hamburger.active .bar:nth-child(1){ transform: translateY(8px) rotate(45deg); }
+        .hamburger.active .bar:nth-child(2){ opacity: 0; }
+        .hamburger.active .bar:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
+
+        @media (max-width: 980px){
+            :root { --pad-x: 22px; }
+            .hero-content { grid-template-columns: 1fr; }
+            .philosophy-grid { grid-template-columns: 1fr; }
+            .hero-highlight { font-size: 1.28rem; }
+        }
+
+        @media (max-width: 850px){
+            .hamburger { display: block; }
+
+            .nav-links{
+                position: fixed;
+                left: 0;
+                top: 74px;
+                width: 100%;
+                padding: 20px 18px 26px;
+                flex-direction: column;
+                gap: 8px;
+                background: rgba(8, 12, 18, 0.92);
+                border-bottom: 1px solid rgba(255,255,255,0.10);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+
+                transform: translateY(-16px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .22s var(--ease), transform .22s var(--ease);
+            }
+
+            .nav-links.active{
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links a{
+                width: 100%;
+                text-align: center;
+                padding: 12px 14px;
+                border: 1px solid rgba(255,255,255,0.10);
+                background: rgba(255,255,255,0.03);
+            }
+
+            .nav-links a[aria-label="LinkedIn"]{
+                display: flex;
+                justify-content: center;
+            }
+
+            .blog-card { padding: 22px; }
+        }
+
+        @media (prefers-reduced-motion: reduce){
+            * { scroll-behavior: auto !important; }
+            .section { transition: none; transform: none; opacity: 1; }
+            .blog-card, .phil-item, .skill-card, .edu-item, .nav-links a, .read-more, .share-btn {
+                transition: none;
+            }
+        }
+
+        /* COOKIE BANNER (added) */
+        .cookie-banner{
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            padding: 14px 0;
+            background: rgba(8, 12, 18, 0.92);
+            border-top: 1px solid rgba(255,255,255,0.10);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 -18px 50px rgba(0,0,0,0.35);
+            transform: translateY(18px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .22s var(--ease), transform .22s var(--ease);
+        }
+
+        .cookie-banner.visible{
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cookie-inner{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .cookie-text{
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            max-width: 820px;
+        }
+
+        .cookie-actions{
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .cookie-btn{
+            font-family: var(--font-body);
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            padding: 10px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.10);
+            background: rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.90);
+            cursor: pointer;
+            transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+        }
+
+        .cookie-btn:hover{
+            transform: translateY(-1px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(124,196,255,0.22);
+        }
+
+        .cookie-btn.primary{
+            color: #071018;
+            background: var(--accent);
+            border-color: transparent;
+            box-shadow: 0 10px 24px rgba(124,196,255,0.14);
+        }
+
+        .cookie-btn.primary:hover{
+            transform: translateY(-2px);
+            background: rgba(124,196,255,0.92);
+        }
+
+        @media (max-width: 850px){
+            .cookie-inner{
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .cookie-actions{
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+        /* END COOKIE BANNER (added) */
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="./manuel.png" alt="Manuel Re" class="profile-pic">
+                    <span>MANUEL RE</span>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#blog">800 Words</a></li>
+                    <li><a href="#stoic">Daily Stoic</a></li>
+                    <li><a href="#skills">Expertise</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li>
+                        <a href="https://linkedin.com/in/m-re" target="_blank" aria-label="LinkedIn" style="display: flex; align-items: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </li>
+                    <li><a href="mailto:manuelrepersonal@gmail.com" class="hire-link">Hire Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h1 class="hero-title">Manuel Re</h1>
+            <p class="subtitle-hero">Strategy, Tech, Culture & Leadership Catalyst</p>
+            
+            <div class="hero-content">
+                <p class="hero-highlight">
+                    <i>"I believe that the most sophisticated piece of technology in any organisation isn't the software. <strong>It’s the people."</strong></i>
+                </p>
+                <p class="hero-bio">
+                    With 20+ years at the crossroads of enterprise tech and business outcomes, I’ve learned transformation only works when it honours human behaviour. I bring the discipline of a programme leader, delivering multi-million-dollar portfolios, PMO governance, and cloud/ERP/CRM change, alongside the empathy of a certified professional coach. From Azure, Dynamics 365 and Copilot to cybersecurity and data governance, I apply innovation ethically, helping leaders and teams turn modern technology into clarity, confidence, and measurable value. 
+                </p>
+            </div>
+
+            <h2>Philosophy</h2>
+            <div class="philosophy-grid">
+                <div class="phil-item">
+                    <div class="phil-icon">🤝</div>
+                    <h3>Human-Centric Innovation</h3>
+                    <p>Analyzing how emerging tech, from AI to Cloud, impacts our collective humanity and organisational DNA.</p>
+                </div>
+                <div class="phil-item">
+                    <div class="phil-icon">🎨</div>
+                    <h3>Constructive Cultures</h3>
+                    <p>As a Human Synergistics coach, I’ve seen that any digital transformation or product design initiative is only as resilient as the culture that fuels it.</p>
+                </div>
+                <div class="phil-item">
+                    <div class="phil-icon">🚀</div>
+                    <h3>Future-Ready Frameworks</h3>
+                    <p>Embracing new technology not just as tools, but as catalysts for performance and delivery excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="section">
+        <div class="container">
+            <h2>800 words</h2>
+            <div class="blog-grid" id="blog-container"></div>
+            <p id="loading-msg" style="text-align: center; color: var(--text-secondary); margin-top: 20px;">Loading posts...</p>
+        </div>
+    </section>
+
+    <section id="stoic" class="section">
+        <div class="container">
+            <h2>Daily Stoic</h2>
+            <article class="stoic-card" aria-live="polite">
+                <p id="stoic-date" class="stoic-date"></p>
+                <blockquote id="stoic-quote" class="stoic-quote"></blockquote>
+                <p id="stoic-author" class="stoic-author"></p>
+                <p id="stoic-explanation" class="stoic-explanation"></p>
+                <div class="stoic-controls">
+                    <button id="stoic-prev-day" class="stoic-btn" type="button" aria-label="Previous day">Previous</button>
+                    <button id="stoic-today" class="stoic-btn" type="button" aria-label="Jump to today">Today</button>
+                    <button id="stoic-next-day" class="stoic-btn" type="button" aria-label="Next day">Next</button>
+                </div>
+                <span id="stoic-day-index" class="stoic-day-index"></span>
+            </article>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2>Core Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Coaching, Mentoring & Training</h3>
+                    <div class="tags">
+                        <span class="tag">Executive Coaching</span> <span class="tag">Performance Coaching</span> 
+                        <span class="tag">Career Development</span> <span class="tag">Human Synergistics (LSI/GSI)</span> 
+                        <span class="tag">Organisational Culture</span> <span class="tag">Leadership Workshops</span> <span class="tag">Team Mentoring</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Management & Governance</h3>
+                    <div class="tags">
+                        <span class="tag">PMO Setup & Strategy</span> <span class="tag">PRINCE2 / Agile / Scrum</span> 
+                        <span class="tag">Change Management</span> <span class="tag">SDLC Optimisation</span> 
+                        <span class="tag">Vendor & Stakeholder Mgmt</span> <span class="tag">Budgeting (Capex/Opex)</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Technology & Innovation</h3>
+                    <div class="tags">
+                        <span class="tag">Cloud (Azure/AWS)</span> <span class="tag">AI & Copilot Implementation</span> 
+                        <span class="tag">ERP (SAP S/4HANA, Dynamics, NetSuite)</span> <span class="tag">Cybersecurity Compliance</span> 
+                        <span class="tag">Power Platform & BI</span> <span class="tag">UX/UI Design</span> <span class="tag">Product Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="section">
+        <div class="container">
+            <h2>Education & Certifications</h2>
+            <div class="education-grid">
+                <div class="edu-item"><h3>Human Synergistics</h3><p>Accredited Practitioner (LSI/GSI)</p></div>
+                <div class="edu-item"><h3>Diploma of Professional Coaching</h3><p>AIPC (2022)</p></div>
+                <div class="edu-item"><h3>Cybersecurity Bootcamp</h3><p>University of Sydney (2023)</p></div>
+                <div class="edu-item"><h3>PRINCE2 Foundation & Practitioner</h3><p>PM-Partners (2020)</p></div>
+                <div class="edu-item"><h3>Diploma in Computer Science</h3><p>ITIS A. Sobrero (1996)</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container"><p>&copy; 2026 Manuel Re. Strategy • Tech • Culture</p></div>
+    </footer>
+
+    <!-- COOKIE BANNER MARKUP (added) -->
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <div class="container">
+            <div class="cookie-inner">
+                <div class="cookie-text">
+                    This site uses cookies for basic functionality and anonymous analytics to improve content and performance.
+                </div>
+                <div class="cookie-actions">
+                    <button class="cookie-btn" id="cookie-reject" type="button">Reject</button>
+                    <button class="cookie-btn primary" id="cookie-accept" type="button">Accept</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END COOKIE BANNER MARKUP (added) -->
+
+    <script>
+        // --- NAVIGATION & MOBILE MENU LOGIC ---
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-links");
+        const navLinks = document.querySelectorAll(".nav-links a");
+    
+        // Toggle menu open/closed
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+    
+        // Close menu when a link is clicked (Fix for mobile UX)
+        navLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                hamburger.classList.remove("active");
+                navMenu.classList.remove("active");
+            });
+        });
+
+        // --- COOKIE BANNER LOGIC (added) ---
+        (function(){
+            const banner = document.getElementById("cookie-banner");
+            const acceptBtn = document.getElementById("cookie-accept");
+            const rejectBtn = document.getElementById("cookie-reject");
+
+            function hideBanner(){
+                banner.classList.remove("visible");
+            }
+
+            function showBanner(){
+                banner.classList.add("visible");
+            }
+
+            const existing = window.__mrConsent && window.__mrConsent.get ? window.__mrConsent.get() : null;
+
+            if(!existing){
+                // No choice yet -> show banner
+                showBanner();
+            } else {
+                // If accepted but GA not loaded yet, load it
+                if(existing.status === "accepted"){
+                    if(window.gtag){
+                        window.gtag('consent', 'update', { 'analytics_storage': 'granted' });
+                    }
+                    if(window.__mrLoadGA) window.__mrLoadGA();
+                } else {
+                    // rejected -> keep analytics denied
+                    if(window.gtag){
+                        window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
+                    }
+                }
+            }
+
+            acceptBtn.addEventListener("click", () => {
+                if(window.__mrConsent) window.__mrConsent.set("accepted");
+                if(window.gtag){
+                    window.gtag('consent', 'update', { 'analytics_storage': 'granted' });
+                }
+                if(window.__mrLoadGA) window.__mrLoadGA();
+                hideBanner();
+            });
+
+            rejectBtn.addEventListener("click", () => {
+                if(window.__mrConsent) window.__mrConsent.set("rejected");
+                if(window.gtag){
+                    window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
+                }
+                hideBanner();
+            });
+        })();
+        // --- END COOKIE BANNER LOGIC (added) ---
+    
+        // --- BLOG LOGIC (SQUARE TILES) ---
+        const blogContainer = document.getElementById('blog-container');
+        const loadingMsg = document.getElementById('loading-msg');
+        const shareIconSVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>`;
+    
+        // Utility to create URL slugs from titles
+        function slugify(text) {
+            return text.toString().toLowerCase()
+                .replace(/\s+/g, '-')           
+                .replace(/[^\w\-]+/g, '')       
+                .replace(/\-\-+/g, '-')         
+                .replace(/^-+/, '')             
+                .replace(/-+$/, '');            
+        }
+    
+        // Fetch and Render Blog Posts
+        fetch('blog.json?v=' + new Date().getTime()) 
+            .then(response => response.json())
+            .then(posts => {
+                if(posts.length === 0) {
+                    loadingMsg.innerText = "No posts found.";
+                } else {
+                    loadingMsg.style.display = 'none';
+                    // Sort by ID descending and generate square cards
+                    posts.sort((a, b) => b.id - a.id).forEach(post => {
+                        const slug = slugify(post.title);
+                        const card = document.createElement('div');
+                        card.className = 'blog-card';
+                        card.innerHTML = `
+                            <div class="blog-date">${post.date}</div>
+                            <h3 class="blog-title">${post.title}</h3>
+                            <p class="blog-summary">${post.summary}</p>
+                            <div class="blog-actions">
+                                <a class="read-more" href="${slug}.html">READ MORE →</a>
+                                <div class="share-btn" onclick="copyShareLink(event, '${slug}.html')" title="Copy Link">
+                                    ${shareIconSVG}
+                                </div>
+                            </div>
+                        `;
+                        blogContainer.appendChild(card);
+                    });
+                }
+            })
+            .catch(error => {
+                loadingMsg.innerText = "Error loading posts.";
+                console.error('Blog Fetch Error:', error);
+            });
+    
+        // Copy Article Link to Clipboard
+        window.copyShareLink = function(event, filename) {
+            event.preventDefault();
+            event.stopPropagation(); // Prevent card click if link is inside card
+            const shareUrl = `${window.location.origin}/${filename}`;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                // Optional: You could replace this alert with a temporary "Copied!" tooltip
+                alert('Article link copied to clipboard!');
+            });
+        };
+    
+        // --- ANIMATION: FADE-IN ON SCROLL ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+    
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: Unobserve after animation is triggered
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+    
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- STOIC DAILY APP (added) ---
+        (function(){
+            const STOIC_FRAME_LINES = [
+                "Guard your judgment;",
+                "Train your desire;",
+                "Steady your will;",
+                "Simplify your aim;",
+                "Respect what is real;",
+                "Practice your character;"
+            ];
+
+            const STOIC_CORE_LINES = [
+                "choose the response before emotion chooses for you",
+                "let facts arrive before conclusions",
+                "use delay as medicine for anger",
+                "turn setbacks into drills for patience",
+                "speak only what improves the moment",
+                "measure success by integrity, not applause",
+                "protect your mornings from noise",
+                "end each task before reaching for another",
+                "accept limits and work clearly within them",
+                "replace complaint with one concrete action",
+                "treat comfort as rest, not residence",
+                "honor effort even when outcomes are slow",
+                "make room for silence before decisions",
+                "test your fears against present evidence",
+                "withdraw value from what can vanish overnight",
+                "keep promises to yourself in small things",
+                "return attention to the duty in front of you",
+                "refuse to borrow tomorrow's troubles",
+                "prefer usefulness over being impressive",
+                "let criticism refine you, not define you",
+                "practice enough restraint to remain free",
+                "meet urgency with order, not panic",
+                "let gratitude interrupt entitlement",
+                "ask of each choice: is it honest",
+                "hold possessions lightly and principles firmly",
+                "replace envy with disciplined admiration",
+                "make peace with uncertainty by preparing well",
+                "show kindness without bargaining for return",
+                "leave every conversation cleaner than you found it",
+                "keep your standards stable across moods",
+                "reduce desires until needs become visible",
+                "make time an ally by naming priorities",
+                "study your impulses before obeying them",
+                "repair quickly when you have done wrong",
+                "keep your language calm under pressure",
+                "act on values especially when unseen",
+                "convert waiting into practice",
+                "limit comparison and expand responsibility",
+                "let endings remind you to begin now",
+                "expect change and travel light",
+                "when in doubt, choose the more courageous honesty",
+                "do not chase control where none exists",
+                "return to breath when thought becomes crowded",
+                "trade perfectionism for steady craftsmanship",
+                "use discomfort as a teacher, not a verdict",
+                "remember that attention is your main currency",
+                "forgive quickly so bitterness cannot rent space",
+                "prefer depth over speed in important work",
+                "stay teachable when praised",
+                "stay upright when blamed",
+                "simplify routines so discipline costs less",
+                "name what matters before the day starts",
+                "leave room in plans for human unpredictability",
+                "set boundaries where peace is leaking",
+                "notice beauty even on difficult days",
+                "practice enough to trust yourself in hardship",
+                "let your work be quiet and your standards loud",
+                "accept help without surrendering responsibility",
+                "keep your mind where your feet are",
+                "judge the day by virtue, not volume",
+                "finish with reflection so tomorrow begins wiser"
+            ];
+
+            const STOIC_AUTHORS = ["Marcus Aurelius", "Seneca", "Epictetus"];
+            const STOIC_THEMES = ["control", "judgment", "discipline", "temperance", "courage", "patience", "presence", "service", "humility", "clarity", "resilience", "gratitude"];
+            const STOIC_ACTIONS = [
+                "Write one sentence about what is in your control and ignore the rest for one hour.",
+                "Pause for ten breaths before responding to the next stressful message.",
+                "Replace one complaint today with a specific action you can complete in five minutes.",
+                "Do the hardest meaningful task first and finish it before checking distractions.",
+                "End the day by listing one choice that matched your values.",
+                "Speak more slowly in one difficult conversation and notice the shift.",
+                "Keep your phone away for a focused 25-minute block and complete one priority.",
+                "Choose one desire to postpone and observe how your mind reacts.",
+                "Thank someone directly for a contribution you usually overlook.",
+                "Review one mistake without self-attack and extract one practical lesson.",
+                "Take a short silent walk and return with a clearer next step.",
+                "Close the day with a two-line journal: what mattered, what to improve."
+            ];
+            const STOIC_QUESTIONS = [
+                "What would a calm and honorable response look like right now?",
+                "Which part of this pressure is story, and which part is fact?",
+                "If this challenge trained a virtue, which virtue is it?",
+                "What can be simplified so your values become easier to follow?",
+                "What would you do if you needed no external approval?",
+                "What single action would make tonight feel honest?",
+                "Where are you spending energy without influence?",
+                "What expectation can you release to regain peace?",
+                "What boundary would protect your focus this afternoon?",
+                "How can you turn this delay into meaningful practice?",
+                "What small repair would improve this relationship today?",
+                "What should receive your best attention before the day ends?"
+            ];
+
+            function buildReflections() {
+                const reflections = [];
+                STOIC_FRAME_LINES.forEach((frame, frameIndex) => {
+                    STOIC_CORE_LINES.forEach((core, coreIndex) => {
+                        const day = reflections.length + 1;
+                        const quote = `${frame} ${core}.`;
+                        const author = STOIC_AUTHORS[(frameIndex + coreIndex) % STOIC_AUTHORS.length];
+                        const theme = STOIC_THEMES[(frameIndex * 7 + coreIndex) % STOIC_THEMES.length];
+                        const action = STOIC_ACTIONS[(day + coreIndex) % STOIC_ACTIONS.length];
+                        const question = STOIC_QUESTIONS[(day + frameIndex) % STOIC_QUESTIONS.length];
+                        const explanation = `This reflection points to ${theme} as a daily practice, not an abstract idea. Day ${day} asks you to apply the quote in behavior: ${action} Notice how calm follows when your attention returns to choices instead of circumstances. End by asking yourself: ${question}`;
+                        reflections.push({ quote, author, explanation });
+                    });
+                });
+                return reflections;
+            }
+
+            function getDayOfYear(date) {
+                const start = new Date(date.getFullYear(), 0, 0);
+                const diff = date - start;
+                return Math.floor(diff / (1000 * 60 * 60 * 24));
+            }
+
+            function isLeapYear(year) {
+                return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+            }
+
+            const dateEl = document.getElementById("stoic-date");
+            const quoteEl = document.getElementById("stoic-quote");
+            const authorEl = document.getElementById("stoic-author");
+            const explanationEl = document.getElementById("stoic-explanation");
+            const dayIndexEl = document.getElementById("stoic-day-index");
+            const prevBtn = document.getElementById("stoic-prev-day");
+            const nextBtn = document.getElementById("stoic-next-day");
+            const todayBtn = document.getElementById("stoic-today");
+
+            if (!dateEl || !quoteEl || !authorEl || !explanationEl || !dayIndexEl || !prevBtn || !nextBtn || !todayBtn) {
+                return;
+            }
+
+            const reflections = buildReflections();
+            let selectedDate = new Date();
+
+            function renderStoic() {
+                const dayOfYear = getDayOfYear(selectedDate);
+                const totalDays = isLeapYear(selectedDate.getFullYear()) ? 366 : 365;
+                const reflection = reflections[dayOfYear - 1];
+
+                const formattedDate = selectedDate.toLocaleDateString(undefined, {
+                    weekday: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                });
+
+                dateEl.textContent = formattedDate;
+                quoteEl.textContent = `“${reflection.quote}”`;
+                authorEl.textContent = `- ${reflection.author}`;
+                explanationEl.textContent = reflection.explanation;
+                dayIndexEl.textContent = `Day ${dayOfYear} of ${totalDays}`;
+            }
+
+            function shiftDay(offset) {
+                selectedDate = new Date(
+                    selectedDate.getFullYear(),
+                    selectedDate.getMonth(),
+                    selectedDate.getDate() + offset
+                );
+                renderStoic();
+            }
+
+            prevBtn.addEventListener("click", () => shiftDay(-1));
+            nextBtn.addEventListener("click", () => shiftDay(1));
+            todayBtn.addEventListener("click", () => {
+                selectedDate = new Date();
+                renderStoic();
+            });
+
+            window.addEventListener("keydown", (event) => {
+                if (event.key === "ArrowLeft") shiftDay(-1);
+                if (event.key === "ArrowRight") shiftDay(1);
+            });
+
+            renderStoic();
+        })();
+        // --- END STOIC DAILY APP (added) ---
+    </script>
+</body>
+</html>

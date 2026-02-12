@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Stoic Reflection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --mist: #f4f6f3;
+        --sage: #d8e2d4;
+        --stone: #9ba89a;
+        --ink: #25312b;
+        --soft-ink: #4d5c53;
+        --card: rgba(255, 255, 255, 0.68);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 20% 20%, #ffffff 0%, transparent 36%),
+          radial-gradient(circle at 80% 0%, #ecf2ed 0%, transparent 44%),
+          linear-gradient(150deg, var(--mist), #e8efe8 40%, #edf2eb 100%);
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+      }
+
+      .app {
+        width: min(760px, 100%);
+        border: 1px solid rgba(155, 168, 154, 0.35);
+        background: var(--card);
+        border-radius: 20px;
+        padding: clamp(1.25rem, 3vw, 2.2rem);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 12px 30px rgba(60, 78, 69, 0.08);
+      }
+
+      .date {
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        font-size: 0.76rem;
+        color: var(--soft-ink);
+        margin: 0 0 0.9rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 500;
+      }
+
+      .quote {
+        margin: 1rem 0 0.6rem;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        line-height: 1.25;
+      }
+
+      .author {
+        margin: 0;
+        color: var(--soft-ink);
+        font-size: 0.93rem;
+      }
+
+      .explanation {
+        margin: 1.3rem 0 0;
+        line-height: 1.75;
+        font-size: clamp(0.98rem, 2vw, 1.05rem);
+        color: #314037;
+      }
+
+      .day-index {
+        margin-top: 1.25rem;
+        display: inline-block;
+        font-size: 0.8rem;
+        color: var(--soft-ink);
+        border: 1px solid rgba(77, 92, 83, 0.24);
+        border-radius: 999px;
+        padding: 0.3rem 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <p id="date" class="date"></p>
+      <h1>Daily Stoic Reflection</h1>
+      <blockquote id="quote" class="quote"></blockquote>
+      <p id="author" class="author"></p>
+      <p id="explanation" class="explanation"></p>
+      <span id="day-index" class="day-index"></span>
+    </main>
+
+    <script>
+      const reflections = [
+        {
+          quote: "You have power over your mind, not outside events.",
+          author: "Marcus Aurelius",
+          explanation:
+            "Most stress comes from fighting what you cannot direct. This line reminds you to separate the outer world from your inner response. You cannot force outcomes, but you can choose attention, intention, and action. Today, redirect energy from complaint to character.",
+        },
+        {
+          quote: "We suffer more often in imagination than in reality.",
+          author: "Seneca",
+          explanation:
+            "The mind rehearses disasters that never arrive. Stoic practice asks for evidence over panic: what is actually happening now, and what can be done about it? When fear expands, narrow your focus to the next useful step. Clarity shrinks anxiety.",
+        },
+        {
+          quote: "It is not things that disturb us, but our judgments about things.",
+          author: "Epictetus",
+          explanation:
+            "Events are raw facts; interpretation creates emotional weight. By questioning your first judgment, you recover freedom from automatic reactions. Ask whether your story is true, helpful, and complete. Better judgments build steadier days.",
+        },
+        {
+          quote: "The obstacle in the path becomes the path.",
+          author: "Marcus Aurelius",
+          explanation:
+            "Resistance is not only something to endure; it is material for growth. Difficulty reveals priorities, discipline, and creativity. Instead of asking why this happened, ask what virtue this moment invites. Friction can become training.",
+        },
+        {
+          quote: "No person has the power to have everything they want.",
+          author: "Seneca",
+          explanation:
+            "Peace begins when desire meets proportion. Wanting less is not deprivation; it is strategic freedom from endless appetite. Gratitude for what already exists stabilizes the mind and improves choices. Contentment is a practiced skill.",
+        },
+        {
+          quote: "First say to yourself what you would be; then do what you have to do.",
+          author: "Epictetus",
+          explanation:
+            "Identity is built through repeated behavior, not slogans. Define the kind of person you aim to be in plain terms, then choose actions that align with that standard. Consistency matters more than intensity. Character forms in ordinary moments.",
+        },
+        {
+          quote: "Waste no more time arguing about what a good person should be. Be one.",
+          author: "Marcus Aurelius",
+          explanation:
+            "The Stoics reject performative virtue. Moral progress is practical: honesty in speech, fairness in conflict, restraint in anger, and service where possible. Debate can delay responsibility. Let action settle the question.",
+        },
+        {
+          quote: "A gem cannot be polished without friction.",
+          author: "Seneca",
+          explanation:
+            "Comfort preserves, but challenge develops. Hard situations expose weak habits and force stronger ones. Instead of treating discomfort as a sign to quit, treat it as feedback on where growth is needed. Polishing requires pressure.",
+        },
+        {
+          quote: "Make the best use of what is in your power.",
+          author: "Epictetus",
+          explanation:
+            "Stoicism is practical control management. You may not control timing, opinions, or external luck, but you control preparation, effort, and integrity. Progress accelerates when attention stays with controllable variables. Use what you have fully.",
+        },
+        {
+          quote: "Receive without pride, let go without attachment.",
+          author: "Marcus Aurelius",
+          explanation:
+            "Fortune shifts constantly. This quote encourages humility in gain and composure in loss. If you do not over-identify with what comes or goes, you remain stable through change. Light hands hold life more wisely.",
+        },
+        {
+          quote: "He who fears death will never do anything worthy of a living person.",
+          author: "Seneca",
+          explanation:
+            "Fear of endings can lead to timid living. The Stoics use mortality as motivation to act with courage and urgency. Remembering limits clarifies values: what deserves your finite time today? Let mortality focus, not paralyze.",
+        },
+        {
+          quote: "Don't explain your philosophy. Embody it.",
+          author: "Epictetus",
+          explanation:
+            "Principles are credible only when visible in conduct. A calm tone in tension and disciplined effort in routine communicate more than any speech. If your behavior contradicts your beliefs, revise one of them. Embodiment is proof.",
+        },
+        {
+          quote: "The happiness of your life depends upon the quality of your thoughts.",
+          author: "Marcus Aurelius",
+          explanation:
+            "Thought quality shapes perception, and perception shapes mood and behavior. Guarding the mind from bitterness, envy, and distortion is emotional hygiene. This does not deny pain; it prevents needless amplification of it. Curate attention carefully.",
+        },
+        {
+          quote: "Luck is what happens when preparation meets opportunity.",
+          author: "Seneca",
+          explanation:
+            "What appears sudden is often supported by unseen discipline. Preparation increases the number of opportunities you can actually use. Today, invest in quiet readiness: study, practice, rest, and planning. Prepared minds recognize openings faster.",
+        },
+        {
+          quote: "No great thing is created suddenly.",
+          author: "Epictetus",
+          explanation:
+            "Lasting outcomes grow through patient repetition. The Stoic approach favors sustainable effort over dramatic bursts. Small actions, done daily, compound into mastery and trust. Respect process when results feel slow.",
+        },
+        {
+          quote: "If it is not right, do not do it; if it is not true, do not say it.",
+          author: "Marcus Aurelius",
+          explanation:
+            "This is a concise rule for ethical clarity. Before acting or speaking, test against truth and justice rather than convenience. Many regrets begin with small compromises. Integrity is easier to keep than to rebuild.",
+        },
+        {
+          quote: "Difficulties strengthen the mind, as labor does the body.",
+          author: "Seneca",
+          explanation:
+            "Mental resilience is developed, not granted. Hard moments train perspective, patience, and emotional regulation when met intentionally. The goal is not to seek suffering, but to extract strength from unavoidable strain. Hardship can be formative.",
+        },
+        {
+          quote: "Freedom is the only worthy goal in life. It is won by disregarding things that lie beyond our control.",
+          author: "Epictetus",
+          explanation:
+            "Stoic freedom is internal sovereignty. When your peace depends on external approval or outcomes, you become easy to destabilize. Releasing uncontrollable demands returns authority to your values and choices. Detachment protects dignity.",
+        },
+        {
+          quote: "Very little is needed to make a happy life.",
+          author: "Marcus Aurelius",
+          explanation:
+            "Complexity often disguises what truly matters. Basic needs, meaningful work, loyal relationships, and a steady mind already contain much of a good life. Simplifying expectations reduces noise and increases appreciation. Happiness is often quieter than advertised.",
+        },
+        {
+          quote: "True happiness is to enjoy the present without anxious dependence on the future.",
+          author: "Seneca",
+          explanation:
+            "Planning is useful; dependency is corrosive. When wellbeing is postponed to future conditions, current life becomes a waiting room. Engage today fully while preparing responsibly for tomorrow. Presence and prudence can coexist.",
+        },
+        {
+          quote: "Circumstances don't make the person, they reveal them.",
+          author: "Epictetus",
+          explanation:
+            "Pressure exposes patterns that comfort can hide. Instead of resenting what is revealed, use the insight to improve. Every challenge offers diagnostic information about your habits and values. Revelation is an invitation to refine.",
+        },
+        {
+          quote: "Confine yourself to the present.",
+          author: "Marcus Aurelius",
+          explanation:
+            "The present is the only place where action is possible. Regret and worry can consume attention without producing change. Return to what is in front of you: this task, this conversation, this decision. Focus turns time into progress.",
+        },
+        {
+          quote: "Begin at once to live, and count each separate day as a separate life.",
+          author: "Seneca",
+          explanation:
+            "Treat each day as complete in itself. This perspective discourages drifting and encourages intentional use of time. Even small, meaningful actions can make a day whole. A life is built from finished days, not vague ambitions.",
+        },
+        {
+          quote: "Seek not for events to happen as you wish, but wish them to happen as they do happen.",
+          author: "Epictetus",
+          explanation:
+            "Acceptance is not passivity; it is accurate contact with reality. Fighting what already happened wastes energy needed for response. Once reality is accepted, choices become cleaner and more effective. Alignment with facts reduces suffering.",
+        },
+        {
+          quote: "The best revenge is not to be like your enemy.",
+          author: "Marcus Aurelius",
+          explanation:
+            "Retaliation can make you resemble what you condemn. Stoic strength means preserving your principles under provocation. Respond from standards, not from injury. Refusing corruption is a deeper victory than winning an argument.",
+        },
+        {
+          quote: "Associate with people who are likely to improve you.",
+          author: "Seneca",
+          explanation:
+            "Environment shapes behavior through imitation and norms. Choose company that rewards honesty, effort, and responsibility. Influence runs both ways, so aim to elevate and be elevated. Character is social as well as personal.",
+        },
+        {
+          quote: "Wealth consists not in having great possessions, but in having few wants.",
+          author: "Epictetus",
+          explanation:
+            "Desire without limit creates perpetual scarcity, even in abundance. By reducing unnecessary wants, you increase independence and gratitude. This is not anti-ambition; it is anti-enslavement to appetite. Simplicity can be a form of wealth.",
+        },
+        {
+          quote: "When you arise in the morning, think of what a privilege it is to be alive.",
+          author: "Marcus Aurelius",
+          explanation:
+            "A gratitude-first mindset changes the tone of the day. Recognizing life as a privilege invites responsibility and generosity. This perspective does not erase problems, but it reframes them within a larger gift. Begin with appreciation, then act.",
+        },
+        {
+          quote: "It is the power of the mind to be unconquerable.",
+          author: "Seneca",
+          explanation:
+            "External defeat does not require inner collapse. A disciplined mind can remain upright through setbacks by preserving values and effort. Unconquerable means resilient, not invulnerable. Recovering well is a form of strength.",
+        },
+        {
+          quote: "If anyone tells you that a certain person speaks ill of you, do not make excuses.",
+          author: "Epictetus",
+          explanation:
+            "Defensiveness gives gossip control over your peace. Stoic composure favors self-scrutiny over reputation chasing. If criticism is true, improve; if false, ignore. Your character, not commentary, is your real account.",
+        },
+        {
+          quote: "Look well into yourself; there is a source of strength which will always spring up if you will always look.",
+          author: "Marcus Aurelius",
+          explanation:
+            "Reflection renews agency. When life feels scattered, deliberate inward attention helps recover values, priorities, and discipline. Strength is often available but unaccessed. Pausing to examine the self is practical, not indulgent.",
+        },
+        {
+          quote: "No one can have a peaceful life who thinks too much about lengthening it.",
+          author: "Seneca",
+          explanation:
+            "Obsessing over duration can steal depth from the time you already have. Stoicism emphasizes quality of living over mere extension. What matters is how you use today, not how long tomorrow might be. Depth beats delay.",
+        },
+        {
+          quote: "Small-minded people blame others. Average people blame themselves. The wise see all blame as foolishness.",
+          author: "Epictetus",
+          explanation:
+            "Blame can distract from effective response. Stoic maturity focuses less on assigning fault and more on improving judgment and action. Accountability matters, but fixation on blame rarely repairs outcomes. Choose responsibility over resentment.",
+        },
+      ];
+
+      function getDayOfYear(date) {
+        const start = new Date(date.getFullYear(), 0, 0);
+        const diff = date - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        return Math.floor(diff / oneDay);
+      }
+
+      function isLeapYear(year) {
+        return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+      }
+
+      function setReflection() {
+        const today = new Date();
+        const dayOfYear = getDayOfYear(today);
+        const totalDays = isLeapYear(today.getFullYear()) ? 366 : 365;
+        const entry = reflections[(dayOfYear - 1) % reflections.length];
+
+        const formattedDate = today.toLocaleDateString(undefined, {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        document.getElementById("date").textContent = formattedDate;
+        document.getElementById("quote").textContent = `“${entry.quote}”`;
+        document.getElementById("author").textContent = `- ${entry.author}`;
+        document.getElementById("explanation").textContent = entry.explanation;
+        document.getElementById("day-index").textContent =
+          `Day ${dayOfYear} of ${totalDays}`;
+      }
+
+      setReflection();
+    </script>
+  </body>
+</html>

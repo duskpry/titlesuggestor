@@ -1,0 +1,108 @@
+:root {
+  --mist: #f4f6f3;
+  --sage: #d8e2d4;
+  --stone: #9ba89a;
+  --ink: #25312b;
+  --soft-ink: #4d5c53;
+  --card: rgba(255, 255, 255, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 20%, #ffffff 0%, transparent 36%),
+    radial-gradient(circle at 80% 0%, #ecf2ed 0%, transparent 44%),
+    linear-gradient(150deg, var(--mist), #e8efe8 40%, #edf2eb 100%);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.app {
+  width: min(780px, 100%);
+  border: 1px solid rgba(155, 168, 154, 0.35);
+  background: var(--card);
+  border-radius: 20px;
+  padding: clamp(1.25rem, 3vw, 2.2rem);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px rgba(60, 78, 69, 0.08);
+}
+
+.date {
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  color: var(--soft-ink);
+  margin: 0 0 0.9rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+}
+
+.quote {
+  margin: 1rem 0 0.6rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+
+.author {
+  margin: 0;
+  color: var(--soft-ink);
+  font-size: 0.93rem;
+}
+
+.explanation {
+  margin: 1.3rem 0 0;
+  line-height: 1.75;
+  font-size: clamp(0.98rem, 2vw, 1.05rem);
+  color: #314037;
+}
+
+.controls {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+button {
+  border: 1px solid rgba(77, 92, 83, 0.28);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+button:focus-visible {
+  outline: 2px solid #8ba694;
+  outline-offset: 2px;
+}
+
+.day-index {
+  margin-top: 1rem;
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--soft-ink);
+  border: 1px solid rgba(77, 92, 83, 0.24);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+}
