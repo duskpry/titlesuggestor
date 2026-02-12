@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-AU" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligence Lab | Company 31</title>
+
+    <link rel="icon" type="image/png" href="./company31.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            800: '#115e59',
+                            900: '#0f172a'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .repo-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+        }
+    </style>
+</head>
+
+<body class="text-slate-600 antialiased bg-slate-50 selection:bg-brand-100 selection:text-brand-800">
+
+<nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex-shrink-0 flex items-center gap-3 group">
+                <img src="./company31.png" alt="Company 31 Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.style.display='none'">
+                <span class="font-bold text-2xl text-brand-900 tracking-tight">Company 31</span>
+            </a>
+
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="index.html#about" class="nav-item text-sm font-medium text-slate-500 hover:text-brand-600 transition-colors">Philosophy</a>
+                <a href="index.html#pillars" class="nav-item text-sm font-medium text-slate-500 hover:text-brand-600 transition-colors">Pillars</a>
+                <a href="index.html#focus" class="nav-item text-sm font-medium text-slate-500 hover:text-brand-600 transition-colors">Focus</a>
+                <a href="audio.html" class="nav-item text-sm font-medium text-slate-500 hover:text-brand-600 transition-colors">Audio</a>
+                <a href="research.html" class="nav-item text-sm font-medium text-slate-500 hover:text-brand-600 transition-colors">Reading</a>
+                <a href="videos.html" class="nav-item text-sm font-medium text-slate-500 hover:text-brand-600 transition-colors">Visual</a>
+                <a href="intelligence-lab.html" class="nav-item text-sm font-medium text-slate-500 hover:text-brand-600 transition-colors">Intelligence Lab</a>
+                <a href="index.html#contact" class="px-5 py-2.5 bg-brand-900 text-white text-sm font-medium rounded-full hover:bg-slate-800 transition-all shadow-lg shadow-brand-900/20">Connect</a>
+            </div>
+
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-btn" class="text-slate-500 hover:text-brand-600 focus:outline-none p-2">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 top-20 shadow-lg">
+        <div class="px-6 py-6 space-y-4 flex flex-col">
+            <a href="index.html#about" class="nav-item text-base font-medium text-slate-600 hover:text-brand-600 transition-colors">Philosophy</a>
+            <a href="index.html#pillars" class="nav-item text-base font-medium text-slate-600 hover:text-brand-600 transition-colors">Pillars</a>
+            <a href="index.html#focus" class="nav-item text-base font-medium text-slate-600 hover:text-brand-600 transition-colors">Focus</a>
+            <a href="audio.html" class="nav-item text-base font-medium text-slate-600 hover:text-brand-600 transition-colors">Audio</a>
+            <a href="research.html" class="nav-item text-base font-medium text-slate-600 hover:text-brand-600 transition-colors">Reading</a>
+            <a href="videos.html" class="nav-item text-base font-medium text-slate-600 hover:text-brand-600 transition-colors">Visual</a>
+            <a href="intelligence-lab.html" class="nav-item text-base font-medium text-slate-600 hover:text-brand-600 transition-colors">Intelligence Lab</a>
+            <a href="index.html#contact" class="inline-block text-center px-5 py-3 bg-brand-900 text-white text-base font-medium rounded-lg hover:bg-slate-800 transition-all shadow-lg shadow-brand-900/20">Connect</a>
+        </div>
+    </div>
+</nav>
+
+<header class="relative pt-32 pb-16 lg:pt-48 overflow-hidden">
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-[600px] h-[600px] bg-brand-100/30 rounded-full blur-3xl -z-10"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center reveal">
+        <h1 class="text-4xl lg:text-6xl font-bold text-brand-900 tracking-tight mb-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <span class="flex items-center gap-4">
+                Intelligence <span class="text-brand-600">Lab.</span>
+                <span class="text-xs uppercase tracking-widest bg-brand-100 text-brand-600 px-3 py-1 rounded-full border border-brand-500/20 self-center">New</span>
+            </span>
+        </h1>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto">
+            Curated visual intelligence on AI systems, strategy, safety, and frontier technology trends.
+        </p>
+    </div>
+</header>
+
+<section class="pb-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div id="repo-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"></div>
+    </div>
+</section>
+
+<footer class="bg-white py-12 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center text-sm text-slate-400">
+        <p>&copy; 2026 Company 31. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    const repoData = [
+        {
+            label: 'Repository 01',
+            title: 'Repo Title Placeholder',
+            description: 'Short repository description placeholder. Replace this with a concise summary of what this project does.',
+            repoUrl: 'https://github.com/your-org/repo-01'
+        },
+        {
+            label: 'Repository 02',
+            title: 'Repo Title Placeholder',
+            description: 'Short repository description placeholder. Replace this with a concise summary of what this project does.',
+            repoUrl: 'https://github.com/your-org/repo-02'
+        },
+        {
+            label: 'Repository 03',
+            title: 'Repo Title Placeholder',
+            description: 'Short repository description placeholder. Replace this with a concise summary of what this project does.',
+            repoUrl: 'https://github.com/your-org/repo-03'
+        },
+        {
+            label: 'Repository 04',
+            title: 'Repo Title Placeholder',
+            description: 'Short repository description placeholder. Replace this with a concise summary of what this project does.',
+            repoUrl: 'https://github.com/your-org/repo-04'
+        },
+        {
+            label: 'Repository 05',
+            title: 'Repo Title Placeholder',
+            description: 'Short repository description placeholder. Replace this with a concise summary of what this project does.',
+            repoUrl: 'https://github.com/your-org/repo-05'
+        },
+        {
+            label: 'Repository 06',
+            title: 'Repo Title Placeholder',
+            description: 'Short repository description placeholder. Replace this with a concise summary of what this project does.',
+            repoUrl: 'https://github.com/your-org/repo-06'
+        }
+    ];
+
+    function escapeHtml(text) {
+        return text
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    }
+
+    function renderRepoCards() {
+        const grid = document.getElementById('repo-grid');
+        if (!grid) return;
+
+        grid.innerHTML = repoData.map((repo) => {
+            const safeLabel = escapeHtml(repo.label);
+            const safeTitle = escapeHtml(repo.title);
+            const safeDescription = escapeHtml(repo.description);
+            const safeUrl = escapeHtml(repo.repoUrl);
+
+            return `
+                <article class="repo-card group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-500 reveal flex flex-col cursor-pointer" data-repo-url="${safeUrl}">
+                    <div class="repo-banner p-7 text-white">
+                        <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] font-bold text-brand-500 uppercase tracking-[0.2em]">${safeLabel}</span>
+                                <div class="flex gap-3">
+                                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" data-card-action="repo-link" class="text-slate-400 hover:text-brand-600 transition-colors" aria-label="Open repository">
+                                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    </a>
+                                    <button type="button" data-card-action="share-link" data-repo-url="${safeUrl}" class="text-slate-400 hover:text-brand-600 transition-colors" aria-label="Share repository">
+                                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-900 mt-2 mb-2 group-hover:text-brand-600 transition-colors leading-tight">${safeTitle}</h3>
+                            <p class="text-sm text-slate-500 line-clamp-3">${safeDescription}</p>
+                        </div>
+                        <div class="mt-6">
+                            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" data-card-action="repo-link" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-800 transition-colors">
+                                View Repository
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    function openRepo(repoUrl) {
+        if (!repoUrl) return;
+        window.open(repoUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function shareRepo(repoUrl) {
+        if (!repoUrl) return;
+        navigator.clipboard.writeText(repoUrl).then(() => {
+            alert('Link copied to clipboard!');
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderRepoCards();
+        lucide.createIcons();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        document.querySelectorAll('.repo-card').forEach((card) => {
+            card.addEventListener('click', () => {
+                openRepo(card.getAttribute('data-repo-url'));
+            });
+        });
+
+        document.querySelectorAll('[data-card-action="repo-link"]').forEach((el) => {
+            el.addEventListener('click', (event) => event.stopPropagation());
+        });
+
+        document.querySelectorAll('[data-card-action="share-link"]').forEach((el) => {
+            el.addEventListener('click', (event) => {
+                event.stopPropagation();
+                shareRepo(el.getAttribute('data-repo-url'));
+            });
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                const isHidden = mobileMenu.classList.contains('hidden');
+                icon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
+                lucide.createIcons();
+            });
+        }
+
+        const currentLocation = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.nav-item').forEach((item) => {
+            const href = item.getAttribute('href');
+            if (href === currentLocation) {
+                item.classList.add('text-brand-600', 'font-bold');
+                item.classList.remove('text-slate-500');
+            }
+        });
+    });
+</script>
+</body>
+</html>
