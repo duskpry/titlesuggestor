@@ -1,0 +1,10 @@
+{
+  "name": "title-suggester-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Basic web app to suggest titles for blog posts or YouTube videos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

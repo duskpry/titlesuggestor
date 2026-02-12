@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Title Suggester</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Title Suggester</h1>
+      <p class="subtitle">Paste your blog article or YouTube transcript and get ranked title ideas.</p>
+
+      <form id="title-form">
+        <label for="content">Your content</label>
+        <textarea id="content" name="content" rows="12" placeholder="Paste article content or video transcript here..."></textarea>
+        <button type="submit" id="submit-btn">Suggest Titles</button>
+      </form>
+
+      <section id="result" class="hidden">
+        <h2>Best title suggestions</h2>
+        <ol id="suggestions"></ol>
+      </section>
+
+      <p id="error" class="error hidden"></p>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
